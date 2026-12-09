@@ -49,11 +49,16 @@ test('resolveConfig 接受覆盖，并拒绝无效数值', () => {
   assert.equal(bad.homeUrl, 'https://www.qianwen.com/')
 })
 
-test('apply 注册四个工具，名字与参数都对', () => {
+test('apply 注册五个工具，名字与参数都对', () => {
   const ctx = fakeCtx()
   apply(ctx, {})
   const names = ctx.registered.map((t) => t.name).sort()
-  assert.deepEqual(names, ['qwen_chat', 'qwen_model', 'qwen_sessions', 'qwen_status'])
+  assert.deepEqual(names, ['qwen_chat', 'qwen_history', 'qwen_model', 'qwen_sessions', 'qwen_status'])
+
+  const history = ctx.registered.find((t) => t.name === 'qwen_history')
+  assert.ok(history.parameters.properties.session)
+  assert.ok(history.parameters.properties.limit)
+  assert.deepEqual(history.parameters.required ?? [], [])
 
   const chat = ctx.registered.find((t) => t.name === 'qwen_chat')
   assert.deepEqual(chat.parameters.required, ['prompt'])
@@ -69,6 +74,11 @@ test('apply 注册四个工具，名字与参数都对', () => {
 test('qwen_chat 的描述把会话语义和耗时预期讲清楚', () => {
   const ctx = fakeCtx()
   apply(ctx, {})
+  const history = ctx.registered.find((t) => t.name === 'qwen_history')
+  assert.ok(history.parameters.properties.session)
+  assert.ok(history.parameters.properties.limit)
+  assert.deepEqual(history.parameters.required ?? [], [])
+
   const chat = ctx.registered.find((t) => t.name === 'qwen_chat')
   assert.match(chat.description, /session/)
   assert.match(chat.description, /10~40 秒/)
@@ -78,6 +88,11 @@ test('qwen_chat 的描述把会话语义和耗时预期讲清楚', () => {
 test('配置 formatHint 后，描述会说明插件已附加格式约定', () => {
   const ctx = fakeCtx()
   apply(ctx, { formatHint: '- 用 ## 作章节标题' })
+  const history = ctx.registered.find((t) => t.name === 'qwen_history')
+  assert.ok(history.parameters.properties.session)
+  assert.ok(history.parameters.properties.limit)
+  assert.deepEqual(history.parameters.required ?? [], [])
+
   const chat = ctx.registered.find((t) => t.name === 'qwen_chat')
   assert.match(chat.description, /插件自动附加/)
 })

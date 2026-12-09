@@ -9,6 +9,7 @@
 | 工具 | 作用 |
 |---|---|
 | `qwen_chat` | 发一个问题并等回答。不给 `session` 就新开干净会话；给 id 或标题就在那个会话里续聊 |
+| `qwen_history` | 读出一个会话里已经发生过的问答，按轮返回 `question` + `answer` |
 | `qwen_sessions` | 列出千问侧边栏里的会话（id、标题、是否当前会话） |
 | `qwen_status` | 检查调试端口、千问页面、登录态、当前模型与会话 |
 | `qwen_model` | 切换模型：`Qwen-快速` / `Qwen3.7-Max` |
