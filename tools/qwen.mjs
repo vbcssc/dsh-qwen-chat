@@ -37,6 +37,7 @@ async function main() {
     homeUrl: p.homeUrl || DEFAULT_HOME,
     autoLaunch,
     appMode: p.appMode !== false,
+    autoThinking: p.autoThinking !== false,
   })
 
   const action = String(p.action || 'chat')
