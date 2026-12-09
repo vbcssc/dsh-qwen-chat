@@ -121,3 +121,17 @@ test('waitAnswer 不把只有思考卡的回答当成完成', async () => {
   assert.match(r.text, /卡在哪个函数/)
   assert.ok(seen.includes(false), '应当先读到过只有思考卡的状态')
 })
+
+test('只有思考卡、始终没有正文时抛错而不是返回思考过程', async () => {
+  const { QwenBridge } = await import('../lib/bridge.mjs')
+  const b = new QwenBridge({ port: 0 })
+  b.readAnswer = async () => ({
+    count: 1,
+    text: '理解用户需求\n我会先理解你的目标、输入内容和预期结果',
+    hasAnswerCard: false,
+  })
+  await assert.rejects(
+    () => b.waitAnswer({ baselineCount: 0, timeoutMs: 800, settleMs: 1 }),
+    /没有给出正文/,
+  )
+})
