@@ -99,3 +99,25 @@ test('pickTarget 只认千问页面', () => {
   assert.equal(pick([home, chat]), chat)
   assert.equal(pick([home]), home)
 })
+
+test('waitAnswer 不把只有思考卡的回答当成完成', async () => {
+  const { QwenBridge } = await import('../lib/bridge.mjs')
+  const b = new QwenBridge({ port: 0 })
+  const seen = []
+  // 前两次只看到思考卡（hasAnswerCard=false），第三次正文才出现
+  const feed = [
+    { count: 1, text: '思考已完成\n理解需求\n我会先理解你的目标', hasAnswerCard: false },
+    { count: 1, text: '思考已完成\n理解需求\n我会先理解你的目标', hasAnswerCard: false },
+    { count: 1, text: 'A. 卡在哪个函数\nts_ecm.c → ts_ecm_kick()', hasAnswerCard: true },
+    { count: 1, text: 'A. 卡在哪个函数\nts_ecm.c → ts_ecm_kick()', hasAnswerCard: true },
+  ]
+  let i = 0
+  b.readAnswer = async () => {
+    const v = feed[Math.min(i++, feed.length - 1)]
+    seen.push(v.hasAnswerCard)
+    return v
+  }
+  const r = await b.waitAnswer({ baselineCount: 0, timeoutMs: 5000, settleMs: 1 })
+  assert.match(r.text, /卡在哪个函数/)
+  assert.ok(seen.includes(false), '应当先读到过只有思考卡的状态')
+})
