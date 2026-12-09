@@ -69,8 +69,6 @@ async function main() {
     if (action === 'chat') {
       const prompt = String(p.prompt || '').trim()
       if (!prompt) { out({ ok: false, error: 'prompt 不能为空' }); return }
-      if (p.model) await bridge.setModel(String(p.model))
-
       // session 既可以是 id，也可以是标题：标题需要先换成 id
       let sessionId = p.session ? String(p.session).trim() : ''
       if (sessionId && !/^[0-9a-f]{16,}$/i.test(sessionId)) {
@@ -86,7 +84,7 @@ async function main() {
       const hint = typeof p.formatHint === 'string' ? p.formatHint.trim() : ''
       const text = hint ? `${hint}\n\n${prompt}` : prompt
       const files = Array.isArray(p.files) ? p.files.filter(Boolean) : []
-      const r = await bridge.ask({ prompt: text, files, sessionId: sessionId || undefined, timeoutMs })
+      const r = await bridge.ask({ prompt: text, files, sessionId: sessionId || undefined, timeoutMs, model: p.model ? String(p.model) : '' })
       out({
         ok: true,
         answer: r.answer,
