@@ -1,0 +1,35 @@
+# ============================================================================
+# dsh-qwen-chat —— DSH bundle patch
+# ============================================================================
+# 插件挂载声明：DSH 启动时把本插件插进 profile 的配置树。
+#
+# 安装（本地开发，link 到源码目录）：
+#   dsh plugin --profile desktop add "link:D:\docker_and_big_models\开源仓库-分析区\dsh-qwen-chat"
+# 然后在 ~/.dsh/profiles/desktop/package.json 的 dsh.profile.bundles 里
+# 加上 "dsh-qwen-chat"，重启 DSH 生效。
+#
+# ⚠️ `name:` 必须与安装后的包名完全一致（这里是 dsh-qwen-chat）。
+# ============================================================================
+
+- insert:
+    - id: dsh-qwen-chat
+      name: dsh-qwen-chat
+      config:
+        enabled: true
+        # 专用 Chrome 实例的 CDP 端口（插件启动它时用 --remote-debugging-port）
+        cdpPort: 9333
+        # Chrome 主程序；装到别处时改成自己的路径
+        chromeExe: 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+        # 专用配置目录：登录态存在这里，和日常浏览的 Chrome 完全隔离
+        profileDir: 'C:\Users\Administrator\AppData\Local\dsh\chrome-profile'
+        # 千问首页；新会话就是打开它
+        homeUrl: 'https://www.qianwen.com/'
+        # 一次提问的等待上限（毫秒）。千问一般 5~40 秒，长文可能更久
+        timeoutMs: 180000
+        # CDP 不通时是否自动拉起专用 Chrome
+        autoLaunch: true
+        # 不指定 session 时是否强制新开会话（true = 不污染用户正在聊的会话）
+        newChatPerTask: true
+        # 发给千问前附加的格式约定（插件内部拼接，调用方看不到）；空串 = 不加
+        # 想让千问稳定输出 Markdown 表格/标题时可以打开下面这段
+        formatHint: ''
