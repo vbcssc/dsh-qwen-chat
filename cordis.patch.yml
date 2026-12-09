@@ -28,6 +28,9 @@
         timeoutMs: 180000
         # CDP 不通时是否自动拉起专用 Chrome
         autoLaunch: true
+        # 拉起时用 --app=<homeUrl> 起成独立应用窗口（无地址栏、无标签页），
+        # 和桌面快捷方式是同一套参数。设成 false 就是普通浏览器窗口。
+        appMode: true
         # 不指定 session 时是否强制新开会话（true = 不污染用户正在聊的会话）
         newChatPerTask: true
         # 发给千问前附加的格式约定（插件内部拼接，调用方看不到）；空串 = 不加

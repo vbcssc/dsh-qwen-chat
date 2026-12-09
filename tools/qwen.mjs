@@ -36,6 +36,7 @@ async function main() {
     profileDir: p.profileDir || '',
     homeUrl: p.homeUrl || DEFAULT_HOME,
     autoLaunch,
+    appMode: p.appMode !== false,
   })
 
   const action = String(p.action || 'chat')

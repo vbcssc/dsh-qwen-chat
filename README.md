@@ -34,13 +34,14 @@ dsh plugin --profile desktop add "link:D:\docker_and_big_models\开源仓库-分
 | `homeUrl` | `https://www.qianwen.com/` | 新会话就是打开它 |
 | `timeoutMs` | `180000` | 单次提问等待上限 |
 | `autoLaunch` | `true` | 调试端口不通时自动拉起专用 Chrome |
+| `appMode` | `true` | 用 `--app=<homeUrl>` 起成独立应用窗口（无地址栏/标签页），和桌面快捷方式同一套参数；设 `false` 则是普通浏览器窗口 |
 | `formatHint` | `''` | 附加在 prompt 前的格式约定；留空则不附加 |
 
 ## 第一次使用
 
-1. 调一次 `qwen_chat`（或任何工具），插件会自动用专用配置目录拉起 Chrome。
+1. 调一次 `qwen_chat`（或任何工具），插件会自动用专用配置目录拉起 Chrome——用 `--app` 起，出来就是一个没有地址栏和标签页的千问窗口，和桌面快捷方式是同一个实例。
 2. 如果 `qwen_status` 返回 `loggedIn: false`，在那个窗口里扫码登录一次——登录态会留在 `profileDir` 里，之后一直有效。
-3. 想让它平时也能当客户端用，可以给 `chrome.exe --app=https://www.qianwen.com/ --user-data-dir=<profileDir>` 建个桌面快捷方式。
+3. 桌面快捷方式就是同一套参数：`chrome.exe --app=https://www.qianwen.com/ --user-data-dir=<profileDir>`。两者打开的是同一个配置目录，登录态共享。
 
 ## 为什么是 CDP 而不是接口
 
