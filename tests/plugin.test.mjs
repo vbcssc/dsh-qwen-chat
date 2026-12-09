@@ -150,3 +150,31 @@ test('只有思考卡、始终没有正文时抛错而不是返回思考过程',
     /没有给出正文/,
   )
 })
+
+test('额度到顶时抛错，不把限流通知当成回答', async () => {
+  const { QwenBridge } = await import('../lib/bridge.mjs')
+  const b = new QwenBridge({ port: 0 })
+  b.newChat = async () => true
+  b.readAnswer = async () => ({ count: 0, text: '' })
+  b.captchaVisible = async () => false
+  b.send = async () => {}
+  b.currentSessionId = async () => 'abc'
+  b.waitAnswer = async () => ({
+    text: '深度思考已完成\n你在5小时内的累计用量已达到积分使用上限，我们将在 12月10日 01:48 为你恢复当前任务。',
+    truncated: false,
+  })
+  await assert.rejects(() => b.ask({ prompt: 'x' }), /用量到了上限/)
+})
+
+test('正常回答不会被额度检测误伤', async () => {
+  const { QwenBridge } = await import('../lib/bridge.mjs')
+  const b = new QwenBridge({ port: 0 })
+  b.newChat = async () => true
+  b.readAnswer = async () => ({ count: 0, text: '' })
+  b.captchaVisible = async () => false
+  b.send = async () => {}
+  b.currentSessionId = async () => 'abc'
+  b.waitAnswer = async () => ({ text: '63', truncated: false })
+  const r = await b.ask({ prompt: 'x' })
+  assert.equal(r.answer, '63')
+})
