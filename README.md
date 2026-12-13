@@ -35,7 +35,7 @@ dsh plugin --profile desktop add "link:D:\docker_and_big_models\开源仓库-分
 | `timeoutMs` | `180000` | 单次提问等待上限 |
 | `autoLaunch` | `true` | 调试端口不通时自动拉起专用 Chrome |
 | `appMode` | `true` | 用 `--app=<homeUrl>` 起成独立应用窗口（无地址栏/标签页），和桌面快捷方式同一套参数；设 `false` 则是普通浏览器窗口 |
-| `autoThinking` | `true` | 快速模型下自动点亮输入框下方的「思考研究」。网页上快速模型默认关着它，回答只走浅层推理 |
+| `autoThinking` | `false` | 快速模型下是否点亮输入框下方的「思考研究」。默认关——开着会先绕一大圈思考再答，简单问答要慢好几倍。这个开关是持久化的，所以每次发送前都会按配置摆回目标状态（关的时候也会主动关掉界面上的残留开启） |
 | `formatHint` | `''` | 附加在 prompt 前的格式约定；留空则不附加 |
 
 ## 第一次使用
