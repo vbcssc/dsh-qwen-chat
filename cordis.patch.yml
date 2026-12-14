@@ -24,8 +24,15 @@
         # 空串 = %LOCALAPPDATA%\dsh\chrome-profile-qwen（按机器自动推导，
         # 换电脑不用改；写死用户名会导致别的机器直接起不来）。
         profileDir: ''
-        # 千问首页；新会话就是打开它
-        homeUrl: 'https://www.qianwen.com/'
+        # 对话界面。
+        #
+        # ⚠️ 必须用 /chat。以下两个路径都不可用：
+        #   - https://www.qianwen.com/                 根路径，会 302 到 workbench
+        #   - https://www.qianwen.com/chat/workbench   「千问Go!」个人助理工作台
+        # workbench 是另一个产品界面：没有「添加附件」按钮，输入框 placeholder 是
+        # 「今天一起做点什么？」而不是「向千问提问」，传文件和提问都会失败。
+        # 插件检测到 workbench 会自动纠回 /chat，但配对了就不用纠。
+        homeUrl: 'https://www.qianwen.com/chat'
         # 一次提问的等待上限（毫秒）。千问一般 5~40 秒，长文可能更久
         timeoutMs: 180000
         # CDP 不通时是否自动拉起专用 Chrome

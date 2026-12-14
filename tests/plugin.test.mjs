@@ -23,7 +23,7 @@ test('resolveConfig 给出可用默认值', () => {
   assert.equal(c.enabled, true)
   assert.equal(c.cdpPort, 9333)
   assert.ok(c.chromeExe.toLowerCase().endsWith('chrome.exe'))
-  assert.equal(c.homeUrl, 'https://www.qianwen.com/')
+  assert.equal(c.homeUrl, 'https://www.qianwen.com/chat')
   assert.equal(c.timeoutMs, 180000)
   assert.equal(c.autoLaunch, true)
   assert.equal(c.formatHint, '')
@@ -46,7 +46,7 @@ test('resolveConfig 接受覆盖，并拒绝无效数值', () => {
   const bad = resolveConfig({ cdpPort: -1, timeoutMs: 'abc', homeUrl: '   ' })
   assert.equal(bad.cdpPort, 9333)
   assert.equal(bad.timeoutMs, 180000)
-  assert.equal(bad.homeUrl, 'https://www.qianwen.com/')
+  assert.equal(bad.homeUrl, 'https://www.qianwen.com/chat')
 })
 
 test('apply 注册五个工具，名字与参数都对', () => {
