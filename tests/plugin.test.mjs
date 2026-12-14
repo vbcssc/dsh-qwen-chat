@@ -61,10 +61,14 @@ test('apply 注册五个工具，名字与参数都对', () => {
   assert.deepEqual(history.parameters.required ?? [], [])
 
   const chat = ctx.registered.find((t) => t.name === 'qwen_chat')
-  assert.deepEqual(chat.parameters.required, ['prompt'])
+  // prompt 不再是硬必需：read: true 只读会话、不发送任何东西
+  assert.deepEqual(chat.parameters.required, [])
+  assert.ok(chat.parameters.properties.prompt)
   assert.ok(chat.parameters.properties.session)
   assert.ok(chat.parameters.properties.model)
   assert.ok(chat.parameters.properties.timeout_ms)
+  assert.ok(chat.parameters.properties.wait)
+  assert.ok(chat.parameters.properties.read)
   assert.equal(chat.parameters.additionalProperties, false)
 
   const model = ctx.registered.find((t) => t.name === 'qwen_model')

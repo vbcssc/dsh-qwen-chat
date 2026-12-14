@@ -84,16 +84,49 @@ async function main() {
       const hint = typeof p.formatHint === 'string' ? p.formatHint.trim() : ''
       const text = hint ? `${hint}\n\n${prompt}` : prompt
       const files = Array.isArray(p.files) ? p.files.filter(Boolean) : []
-      const r = await bridge.ask({ prompt: text, files, sessionId: sessionId || undefined, timeoutMs, model: p.model ? String(p.model) : '' })
+      const r = await bridge.ask({
+        prompt: text,
+        files,
+        sessionId: sessionId || undefined,
+        timeoutMs,
+        model: p.model ? String(p.model) : '',
+        wait: p.wait !== false,
+      })
       out({
         ok: true,
         answer: r.answer,
         sessionId: r.sessionId,
         attached: r.attached || 0,
         truncated: r.truncated,
+        pending: Boolean(r.pending),
         ms: Math.round(r.seconds * 1000),
         model: await bridge.currentModel().catch(() => ''),
         loggedIn: await bridge.isLoggedIn().catch(() => null),
+      })
+      return
+    }
+
+    if (action === 'read') {
+      // 异步取结果：只打开会话读最后一条回答，不发送任何东西
+      let sessionId = p.session ? String(p.session).trim() : ''
+      if (!sessionId) { out({ ok: false, error: 'read 需要 session（上一次调用返回的 sessionId）' }); return }
+      if (!/^[0-9a-f]{16,}$/i.test(sessionId)) {
+        const list = await bridge.sessions()
+        const hit = list.find((x) => x.title === sessionId) || list.find((x) => x.title.includes(sessionId))
+        if (!hit) {
+          out({ ok: false, error: `没有标题含「${sessionId}」的会话；先用 qwen_sessions 看现有会话` })
+          return
+        }
+        sessionId = hit.id
+      }
+      const t0 = Date.now()
+      const r = await bridge.readSessionAnswer(sessionId, { timeoutMs })
+      out({
+        ok: true,
+        answer: r.answer,
+        sessionId: r.sessionId,
+        pending: Boolean(r.pending),
+        ms: Date.now() - t0,
       })
       return
     }
